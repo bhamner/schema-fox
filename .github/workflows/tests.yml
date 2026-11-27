@@ -21,21 +21,42 @@ jobs:
           - php: '8.1'
             laravel: '^10.50.4'
             testbench: '8.*'
+            ignore_advisories: true
           - php: '8.2'
             laravel: '^10.50.4'
             testbench: '8.*'
+            ignore_advisories: true
           - php: '8.3'
             laravel: '^10.50.4'
             testbench: '8.*'
+            ignore_advisories: true
           - php: '8.2'
             laravel: '^11.56.1'
             testbench: '9.*'
+            ignore_advisories: true
           - php: '8.3'
             laravel: '^11.56.1'
             testbench: '9.*'
+            ignore_advisories: true
           - php: '8.4'
             laravel: '^11.56.1'
             testbench: '9.*'
+            ignore_advisories: true
+          - php: '8.2'
+            laravel: '^12.71.0'
+            testbench: '10.*'
+          - php: '8.3'
+            laravel: '^12.71.0'
+            testbench: '10.*'
+          - php: '8.4'
+            laravel: '^12.71.0'
+            testbench: '10.*'
+          - php: '8.3'
+            laravel: '^13.40.0'
+            testbench: '11.*'
+          - php: '8.4'
+            laravel: '^13.40.0'
+            testbench: '11.*'
 
     steps:
       - name: Checkout
@@ -48,10 +69,9 @@ jobs:
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite
           coverage: none
 
-      - name: Install dependencies
+      - name: Ignore advisories with no Laravel 10 or 11 patch
+        if: matrix.ignore_advisories
         run: |
-          # These advisories have no release on Laravel 10 or 11. Ignore them so
-          # Composer can still install the newest patched release on each line.
           composer config --json --merge policy.advisories.ignore-id '{
             "PKSA-yxbx-3c9s-cjt9": "No Laravel 10 or 11 release fixes this.",
             "PKSA-d5tc-s1qs-h781": "No Laravel 10 or 11 release fixes this.",
@@ -59,6 +79,9 @@ jobs:
             "PKSA-3r5d-mb8f-1qw9": "No Laravel 10 or 11 release fixes this.",
             "PKSA-mdq4-51ck-6kdq": "No Laravel 10 or 11 release fixes this."
           }'
+
+      - name: Install dependencies
+        run: |
           composer require \
             "illuminate/database:${{ matrix.laravel }}" \
             "illuminate/http:${{ matrix.laravel }}" \

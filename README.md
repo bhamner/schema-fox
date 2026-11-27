@@ -128,8 +128,8 @@ The idea is to avoid spending time building forms from scratch when a straightfo
 | --- | --- |
 | 10.x | Supported |
 | 11.x | Supported |
-| 12.x | Declared in `composer.json` |
-| 13.x | Declared in `composer.json` |
+| 12.x | Supported |
+| 13.x | Supported |
 | 9.x and earlier | Not supported |
 
 Schema Fox uses MySQL's `information_schema` to inspect table metadata and column definitions.
