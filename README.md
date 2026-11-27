@@ -6,6 +6,11 @@ An experimental Laravel package that generates HTML forms directly from a model'
 
 Add a trait to an Eloquent model and Schema Fox will inspect its table structure, determine the appropriate input types, and build a create or edit form without requiring you to define every field yourself.
 
+[![Build status](https://img.shields.io/github/actions/workflow/status/bhamner/schema-fox/tests.yml?branch=main&label=build)](https://github.com/bhamner/schema-fox/actions/workflows/tests.yml)
+[![Packagist version](https://img.shields.io/packagist/v/bhamner/schema-fox.svg)](https://packagist.org/packages/bhamner/schema-fox)
+[![PHP compatibility](https://img.shields.io/packagist/php-v/bhamner/schema-fox.svg)](https://packagist.org/packages/bhamner/schema-fox)
+[![License](https://img.shields.io/packagist/l/bhamner/schema-fox.svg)](LICENSE)
+
 ## Why This Package?
 
 One thing I've never particularly enjoyed about building CRUD applications is writing the same information in multiple places.
